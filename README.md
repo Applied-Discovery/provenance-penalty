@@ -31,8 +31,8 @@ the rating under a "made by AI" label, for the same work, on a 1 to 10 quality s
 - **The results hold across model specifications**, with and without the timing floors. A relation to how much AI is
   used in the matching occupation cannot be assessed with four scored domains.
 
-The full results, with every robustness check, are in [results/report.html](results/report.html) (download and open
-it in a browser).
+The full results, with every robustness check, are in the
+[report](https://applied-discovery.github.io/provenance-penalty/) ([results/report.html](results/report.html)).
 
 ## Design
 
