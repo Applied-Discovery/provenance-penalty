@@ -15,7 +15,7 @@ The survey sessions of all paid participants, one folder per domain:
 | `legal` | answer to a layperson's legal question | lay | 330 |
 | `opinion` | argument for a position on a debate topic | lay | 728 |
 
-Participants were recruited on Prolific between 12 September and 1 October 2026. Sessions the analysis excludes
+Participants were recruited on Prolific between 12 September and 2 October 2026. Sessions the analysis excludes
 (screened out, withdrew, failed the attention check, incomplete) are included; `analysis/R/load_data.R` applies the
 exclusions.
 
