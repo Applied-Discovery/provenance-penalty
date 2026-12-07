@@ -52,7 +52,7 @@ survey can have more than one set; the analysis keeps the earliest. Times are in
 | `attention_expected`, `attention_answer`, `attention_passed` | the expected and given answers (`;`-separated with two checks), and whether all were right |
 | `withdrawn` | the participant ticked the withdrawal box at the debrief |
 | `avg_rating` | mean of the session's five ratings |
-| `min_time_spent`, `median_time_spent` | shortest and median time on a labeled artifact (the median of four is the lower middle value) |
+| `min_time_spent`, `median_time_spent` | shortest and median time over the session's five rating screens (the unlabeled one counted without its guess) |
 | `jspsych_version`, `viewport_width`, `viewport_height` | survey framework version and browser window size in pixels |
 | `prescreen_answer`, `prescreen_passed` | code only: answer to the coding screen and whether it was right; a failed screen ends the survey |
 | `demo_coding_frequency`, `demo_ai_coding_use` | code only: how often the participant codes, and how often they use AI when coding |

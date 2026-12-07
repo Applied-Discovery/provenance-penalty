@@ -1,6 +1,6 @@
 # timing_floors.R -- the two timing floors of each domain, from artifact lengths alone (no ratings, no timing data).
 #
-# A session is excluded under the floors when its median time per labeled artifact is below the median floor, or any
+# A session is excluded under the floors when its median time over its five ratings is below the median floor, or any
 # single rating took less than the absolute floor. Both come from a reading-speed rule on the artifacts' length:
 #   median floor   = the median-length artifact read at the domain's slower speed (wpm_median)
 #   absolute floor = the shortest artifact read at its faster speed (wpm_min)
