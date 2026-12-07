@@ -287,7 +287,7 @@ sec.append("<ul class='key'>"
            f"<li><b>The link to AI penetration is not supported either way.</b> It rests on four domains (rho {f2(rho_all['no_floors'])}); dropping one domain at a time gives rho from {f2(min(loo_rhos['no_floors']))} to {f2(max(loo_rhos['no_floors']))}. It is reported as a description of four points, not as a test.</li>"
            "</ul>")
 sec.append(figure(fig_penalty(), "Figure 1. The provenance penalty by domain",
-                  f"Primary model, 95% intervals. Blue: every session passing the attention, completion and consent exclusions ({n_sess['no_floors']:,} sessions, {n_rat['no_floors']:,} ratings). Orange: the same, also removing sessions under the timing floors ({n_sess['floors']:,} sessions, {n_rat['floors']:,} ratings). Value labels are the blue estimates."))
+                  f"Primary model, 95% intervals. Blue: every session passing the exclusions other than the timing floors ({n_sess['no_floors']:,} sessions, {n_rat['no_floors']:,} ratings). Orange: the same, also removing sessions under the timing floors ({n_sess['floors']:,} sessions, {n_rat['floors']:,} ratings). Value labels are the blue estimates."))
 
 # 2 data
 h2("data", "2. Design and data")
@@ -319,7 +319,7 @@ p(f"Test of equal penalties: chi-square {q('no_floors', T_EQUAL)['statistic']:.1
 
 # 4 robustness
 h2("robust", "4. Robustness to the model")
-p("Each row of Figure 2 is one alternative to the primary model, fitted on both selections. The first row is the primary model. The others change one thing at a time.")
+p("Each row of Figure 2 is one specification fitted on both selections: the primary model first, then alternatives that each change one thing.")
 sec.append(figure(fig_specs(), "Figure 2. Penalty per domain under each specification", "95% intervals. Hover a mark for its values. The ordinal model is not drawn because its penalties are in latent standard deviations; its tests are in the table below."))
 SPEC_NOTE = {
     PRIMARY: "Random intercepts for rater and artifact, plus a penalty slope per artifact (uncorrelated)",
@@ -348,9 +348,9 @@ p(f"Reading: the creative-writing test, the test of equal penalties and the arts
 # 5 checks on the model
 h2("checks", "5. Checks on the model")
 sec.append("<h3>5.1 Does the penalty vary across artifacts? (random-effects structure)</h3>")
-p(f"The random-effects structure is chosen from a ladder, richest first: the first structure that converges without a singular fit is the primary model. Between correlated label slopes and intercepts only, the ladder has one rung: one variance for the human-minus-AI slope per artifact, with no correlation to the artifact intercept. In the pooled fit this model converges without a singular fit on both selections, so it is the primary model."
+p(f"The primary random-effects structure is the first in a ladder, richest first, that converges without a singular fit. In the pooled fit on both selections this is one variance for the human-minus-AI slope per artifact, uncorrelated with the artifact intercept."
   + (" The two richer rungs above it are singular on both selections." if all(not one(ladder[s], model=m)["accepted"] for s in SELS for m in ("full", "no_eval_slope")) else " Of the two richer rungs above it, at least one is not singular on one selection; see the ladder table in <code>tables/</code>.")
-  + f" The estimated spread of the penalty across artifacts is small, SD {f2(slope_pooled['no_floors']['sd_penalty_slope'])} points (profile 95% interval {f2(slope_pooled['no_floors']['profile_lo'])} to {f2(slope_pooled['no_floors']['profile_hi'])}), and the likelihood-ratio test against zero does not reject (p {pv(slope_pooled['no_floors']['p_boundary'])}; with floors SD {f2(slope_pooled['floors']['sd_penalty_slope'])}, p {pv(slope_pooled['floors']['p_boundary'])}). So the slope variance is estimable and small, and zero is not excluded. Keeping it is the conservative choice: it widens the penalty standard errors by {pct(se_infl['no_floors'])} ({pct(se_infl['floors'])} with floors) and leaves the estimates unchanged.")
+  + f" The estimated spread of the penalty across artifacts is small, SD {f2(slope_pooled['no_floors']['sd_penalty_slope'])} points (profile 95% interval {f2(slope_pooled['no_floors']['profile_lo'])} to {f2(slope_pooled['no_floors']['profile_hi'])}), and the likelihood-ratio test against zero does not reject (p {pv(slope_pooled['no_floors']['p_boundary'])}; with floors SD {f2(slope_pooled['floors']['sd_penalty_slope'])}, p {pv(slope_pooled['floors']['p_boundary'])}). So the slope variance is estimable and small, and zero is not excluded. Keeping it is conservative: it widens the penalty standard errors by {pct(se_infl['no_floors'])} ({pct(se_infl['floors'])} with floors) and leaves the estimates unchanged.")
 rows = []
 for a, b in zip(slope["no_floors"], slope["floors"]):
     nm = NAMES.get(a["scope"], a["scope"].capitalize())
@@ -404,12 +404,12 @@ pt = one(t_label, domain="painting")
 p("Per domain these are fifteen unadjusted comparisons; " + (f"the only one below 0.05 is time on screen in painting (ratio {pt['time_ratio_ai_over_human']:.2f}, p {pv(pt['p_time'])}), where almost no session is under a floor. " if pt["p_time"] < 0.05 else "")
   + "The last two columns are within-rater mean differences with no model. The removed sessions give noisy penalties that are lower than the kept ones in some domains and higher in others, with no consistent pattern; the two selections differ by less than their intervals everywhere. The exclusions are not differential by label, so either selection gives a valid comparison; they differ in the population of raters they describe.")
 
-sec.append("<h3>5.4 One residual variance for five rating tasks</h3>")
+sec.append("<h3>5.4 Residual variance by domain</h3>")
 rs = resid["no_floors"]
-p(f"Residual SDs do differ by domain (likelihood-ratio test against a common variance: chi-square {rs[0]['lrt_vs_common_variance']:.0f} on 4 df, p {pv(rs[0]['p'])}): " + ", ".join(f"{NAMES[r['domain']].lower()} {r['residual_sd']:.2f}" for r in sorted(rs, key=lambda r: r["residual_sd"])) + ". Allowing for this (Figure 2, fourth row) or fitting each domain entirely on its own (fifth row) redistributes precision, narrowing the intervals of the low-variance domains and widening the others, without changing any estimate by more than a few hundredths or any decision on the main tests.")
+p(f"Residual SDs differ by domain (likelihood-ratio test against a common variance: chi-square {rs[0]['lrt_vs_common_variance']:.0f} on 4 df, p {pv(rs[0]['p'])}): " + ", ".join(f"{NAMES[r['domain']].lower()} {r['residual_sd']:.2f}" for r in sorted(rs, key=lambda r: r["residual_sd"])) + ". Allowing for this (Figure 2, fourth row) or fitting each domain entirely on its own (fifth row) redistributes precision, narrowing the intervals of the low-variance domains and widening the others, without changing any estimate by more than a few hundredths or any decision on the main tests.")
 
 sec.append("<h3>5.5 The unlabeled rating and the position term</h3>")
-p("The unlabeled rating is always last, so it informs the variance components and the drift slope while being confounded with position. Dropping it and fitting the four randomised ratings alone (Figure 2, sixth row) gives the same penalties and intervals. So does replacing the shared linear drift with position as a factor that differs by domain (seventh row), or with one linear slope per domain (eighth row). The label is balanced over positions one to four by design, and the data confirm that the drift specification does no work in the penalty.")
+p("The unlabeled rating is always last, so it informs the variance components and the drift slope while being confounded with position. Dropping it and fitting the four randomised ratings alone (Figure 2, sixth row) gives the same penalties and intervals. So does replacing the shared linear drift with position as a factor that differs by domain (seventh row), or with one linear slope per domain (eighth row). The label is balanced over positions one to four by design, so the drift specification does not affect the penalty.")
 
 # 6 exploratory
 h2("explore", "6. Exploratory results")
@@ -428,7 +428,7 @@ any_sig = [a for a in qn[1:] if a["p"] < 0.05]
 p("The simplest measure of an artifact's quality is the mean of all its other ratings. Those ratings were given under the randomised labels, in unequal numbers per label, so the measure contains some of the effect it is then asked to moderate. The alternatives use ratings that carry no label (the unlabeled block), weight the two labels equally, or come from a different half of the raters than the ratings being modelled. "
   + ("The direction is the same under every definition" if len(signs) == 1 else "The direction is not consistent across definitions")
   + (", and " + ("none of the independent measures gives an interval that excludes zero" if not any_sig else f"{len(any_sig)} of the three independent measures has an interval that excludes zero") + ".")
-  + (" On the floored selection the pattern differs again: " + "; ".join(f"{b['quality'].split(' (')[0]} {ec(b)}" for b in qf[1:]) + ".")
+  + (" On the floored selection: " + "; ".join(f"{b['quality'].split(' (')[0]} {ec(b)}" for b in qf[1:]) + ".")
   + " All of these measures are noisy averages of a few ratings, which biases a moderation slope towards zero, so a null here is weak evidence of no moderation. Whether better work is penalised more or less is not established by these data.")
 
 sec.append("<h3>6.3 Detectability and actual provenance</h3>")
@@ -448,7 +448,7 @@ for s in SELS:
                  ec(b["second minus first"], lo="lower.CL", hi="upper.CL"), pv(b["second minus first"]["p.value"])])
 sec.append(table(["Selection", "First collection (26 September)", "Second collection (1 October)", "Second minus first", "p"], rows, num=(4,)))
 bf = {r["batch"]: r for r in op_batch["floors"]}
-p(f"The second collection estimates a smaller penalty than the first; the two are statistically compatible (p {pv(bf['second minus first']['p.value'])} with floors), and the combined estimate is {ec(pen('floors', 'opinion'))} with floors and {ec(pen('no_floors', 'opinion'))} without. All collected data are used.")
+p(f"The second collection estimates a smaller penalty than the first; the two are statistically compatible (p {pv(bf['second minus first']['p.value'])} with floors), and the combined estimate is {ec(pen('floors', 'opinion'))} with floors and {ec(pen('no_floors', 'opinion'))} without.")
 oa = {r["term"]: r for r in op_agree["no_floors"]}
 p(f"Agreement with the argument's position matters far more than the label: an argument the rater strongly agrees with is rated {ec(oa['agreement, strongly agree minus strongly disagree'])} points above one they strongly disagree with, against {ec(oa['human label minus AI label'])} for the label. The penalty does not vary with agreement (change per step {ec(oa['change in penalty per agreement step'])}).")
 sec.append("<h3>7.2 Pairwise differences between domains</h3>")
@@ -490,7 +490,7 @@ page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Provenance Penalty: results</title><style>{CSS}</style></head><body><main>
 <h1>The Provenance Penalty: results</h1>
-<p class="meta">Five domains, {n_sess['no_floors']:,} sessions, {n_rat['no_floors']:,} ratings. All numbers are observed study results, on a 1 to 10 quality scale.</p>
+<p class="meta">Five domains, {n_sess['no_floors']:,} sessions, {n_rat['no_floors']:,} ratings. Ratings on a 1 to 10 quality scale.</p>
 <nav>{"".join(f'<a href="#{i}">{t}</a>' for i, t in NAV)}</nav>
 {"".join(sec)}
 </main></body></html>"""

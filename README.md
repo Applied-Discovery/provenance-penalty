@@ -8,8 +8,8 @@ arguments. This repository holds all the data collected and all the analysis cod
 
 ## Results
 
-1,427 participants and 7,135 ratings in the analysis. The penalty is the rating under a "made by a person" label minus the rating under a
-"made by AI" label, for the same work, on a 1 to 10 quality scale (95% intervals):
+1,427 participants and 7,135 ratings in the analysis. The penalty is the rating under a "made by a person" label minus
+the rating under a "made by AI" label, for the same work, on a 1 to 10 quality scale (95% intervals):
 
 | Domain | Raters | Penalty | With timing floors |
 |---|---|---|---|
@@ -62,10 +62,10 @@ The artifacts, their credits and the survey code are in
 
 A linear mixed model of the rating on label × domain and a linear drift in position, with random intercepts for rater
 and artifact and a random penalty slope per artifact; penalties are contrasts of estimated marginal means. Sessions are
-excluded if the participant failed the coding screen (code), withdrew at the debrief, left the survey incomplete or failed
-the attention check; a participant who reloaded the survey counts only with their first attempt. The timing floors additionally exclude sessions that moved faster than a
-reading-speed rule allows (`analysis/timing_floors.R`); because time spent can respond to the label, the analysis
-without them is primary and both are reported.
+excluded if the participant failed the coding screen (code), withdrew at the debrief, left the survey incomplete or
+failed the attention check; a participant who reloaded the survey counts only with their first attempt. The timing
+floors additionally exclude sessions that moved faster than a reading-speed rule allows (`analysis/timing_floors.R`);
+because time spent can respond to the label, the analysis without them is primary and both are reported.
 
 ## Repository
 
@@ -100,4 +100,4 @@ split-half quality measure depends on the random split. `results/session_info.tx
 
 ## Licence
 
-Code and data: MIT ([LICENSE](LICENSE)). The artifacts are not part of this repository; each keeps its own licence.
+Code and data: MIT ([LICENSE](LICENSE)). The artifacts, in the survey repository, keep their own licences.

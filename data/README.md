@@ -1,6 +1,6 @@
 # Data
 
-Every survey session collected from paid participants, one folder per domain:
+The survey sessions of all paid participants, one folder per domain:
 
 ```
 <domain>/responses/   the survey's per-session files (below)
@@ -15,10 +15,9 @@ Every survey session collected from paid participants, one folder per domain:
 | `legal` | answer to a layperson's legal question | lay | 330 |
 | `opinion` | argument for a position on a debate topic | lay | 728 |
 
-Participants were recruited on Prolific between 12 September and 1 October 2026. Session ids are random
-identifiers assigned for this release; nothing in the data links back to a Prolific account. Sessions excluded by
-the analysis (screened out, withdrew, failed the attention check, incomplete) are included, so every exclusion count can
-be reproduced; the analysis code applies the exclusions (`analysis/R/load_data.R`).
+Participants were recruited on Prolific between 12 September and 1 October 2026. Sessions the analysis excludes
+(screened out, withdrew, failed the attention check, incomplete) are included; `analysis/R/load_data.R` applies the
+exclusions.
 
 The artifacts themselves, the survey code and the exact wording participants saw are in
 [Applied-Discovery/provenance-penalty-survey](https://github.com/Applied-Discovery/provenance-penalty-survey)
@@ -27,11 +26,9 @@ or `ai`) in that domain's `domainManifest.json`.
 
 ## Session design
 
-Each session belongs to one domain. The participant rates four artifacts ("Rate the quality of this poem on a scale of 1 to 10."),
-each shown with a statement that a person or an AI made it. Two carry each label, assigned at random and independently of who
-actually made the artifact. Then the participant rates one more artifact with no label and guesses whether a person or
-AI made it. The debrief says that the statements were assigned at random and offers to withdraw the
-responses.
+Each session belongs to one domain (design in the main README). The participant rates four labeled artifacts ("Rate the
+quality of this poem on a scale of 1 to 10."), two per label, then one unlabeled artifact, and guesses who made it. The
+debrief says that the labels were random and offers to withdraw the responses.
 
 ## Files
 
@@ -90,8 +87,3 @@ One row per artifact: `artifact_id`, `author`, and its length as counted for the
 lines, whitespace-separated tokens and characters of the code; words of the legal question and answer; words of the
 opinion title and argument). Painting has no reading time; `painting/labels.csv` holds the two labels and their word
 counts instead.
-
-## Licence
-
-The data are released under the repository's MIT licence. The artifacts are not part of this repository and carry their
-own licences (see the main README).

@@ -133,7 +133,7 @@ run_selection <- function(sel) {
   # residual variance by domain (glmmTMB, REML), same random effects as the primary fit
   fh <- quiet(glmmTMB(rating ~ label * domain + drift_c + (1 | artifact) + (0 + pen_c | artifact) + (1 | evaluator), dispformula = ~ domain, data = r, REML = TRUE))
   add("residual variance by domain", pen_vec(fh))
-  sig <- tapply(predict(fh, type = "disp"), r$domain, mean)[DOMS]   # residual SD per domain (predict(type = "disp") is on the SD scale for a Gaussian fit; checked against sigma())
+  sig <- tapply(predict(fh, type = "disp"), r$domain, mean)[DOMS]   # residual SD per domain (predict(type = "disp") is on the SD scale for a Gaussian fit)
   f_hom <- quiet(glmmTMB(rating ~ label * domain + drift_c + (1 | artifact) + (0 + pen_c | artifact) + (1 | evaluator), data = r, REML = TRUE))
   tab(data.frame(domain = DOMS, residual_sd = as.numeric(sig), lrt_vs_common_variance = as.numeric(2 * (logLik(fh) - logLik(f_hom))), df = nlevels(r$domain) - 1,
                  p = pchisq(as.numeric(2 * (logLik(fh) - logLik(f_hom))), nlevels(r$domain) - 1, lower.tail = FALSE)), "residual_sd_by_domain")
@@ -147,7 +147,7 @@ run_selection <- function(sel) {
                  sd_evaluator = sapply(strat, function(s) sd_of(s$fit, "evaluator")), sd_artifact = sapply(strat, function(s) sd_of(s$fit, "artifact")),
                  sd_artifact_penalty_slope = sapply(strat, function(s) sd_of(s$fit, "artifact", "pen_c")), sd_residual = sapply(strat, function(s) sd_of(s$fit, "Residual", NA)),
                  drift_per_position = sapply(strat, function(s) fixef(s$fit)[["drift_c"]])), "per_domain_fits")
-  # the four randomised ratings only: the unlabeled rating (always last) no longer informs the variances or the drift slope
+  # the four randomised ratings only, so the unlabeled rating (always last) does not inform the variances or the drift slope
   add("labeled ratings only", pen_vec(lmm(FIXED, RE$artifact_penalty_slope, lab), k = 2))
   lab$position_f <- factor(lab$position)
   add("labeled only, position as a factor by domain", pen_vec(lmm("rating ~ label * domain + position_f * domain", RE$artifact_penalty_slope, lab), k = 2))

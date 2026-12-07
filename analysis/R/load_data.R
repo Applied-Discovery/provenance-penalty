@@ -59,11 +59,10 @@ file_set <- function(d) paste(d$session_id, d$start_time)
 #   screened_out failed the expertise screen of an expert domain (`prescreen_passed` false in any file set of the
 #                session id): a session file with no ratings, since the survey ends there. A reload that passes on a
 #                second answer is excluded too; a session file without the column (a domain with no screen) passes
-#   withdrawn    the debrief withdrawal box was ticked in any file set of the session id. First, so a withdrawal
-#                is never hidden behind another reason
-#   duplicate    any later file set for a session id that already has one (a reload-and-redo), complete or not.
-#                The earliest set by `start_time` is the one that counts; a redo is a second exposure to the same
-#                artifacts and is never used, even when the first set's upload was incomplete
+#   withdrawn    the debrief withdrawal box was ticked in any file set of the session id. Ahead of the reasons
+#                below, so a withdrawal is never counted under another reason
+#   duplicate    any later file set for a session id that already has one (a reload-and-redo). The earliest set by
+#                `start_time` counts, even if incomplete: a redo is a second exposure to the same artifacts
 #   incomplete   a file set without both response files, or with fewer rows than the session row says it has
 #   attention    any attention check failed
 #   timing       median time per artifact below `min_median_ms`, or any single rating below `min_rating_ms`
