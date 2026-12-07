@@ -1,0 +1,2 @@
+domain,session_id,start_time,protocol_version,domain_version,evaluator_type,evaluator_class,wave,artifact_id,actual_author,predicted_author,survey_pos,rating,rating_time_spent,belief_time_spent
+painting,9978dee91f81,2026-09-24T10:06:21.086Z,protocol-v1,painting-v1,human,lay,1,painting_painting-v1_human_11,human,ai,5,8,15734,14823

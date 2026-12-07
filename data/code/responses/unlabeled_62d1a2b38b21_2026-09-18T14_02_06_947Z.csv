@@ -1,0 +1,2 @@
+domain,session_id,start_time,protocol_version,domain_version,evaluator_type,evaluator_class,wave,artifact_id,actual_author,predicted_author,survey_pos,rating,rating_time_spent,belief_time_spent
+code,62d1a2b38b21,2026-09-18T14:02:06.947Z,protocol-v1,code-v1,human,expert,1,code_code-v1_ai_11,ai,human,5,8,15434,19013

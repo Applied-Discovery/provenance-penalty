@@ -1,0 +1,5 @@
+domain,session_id,start_time,protocol_version,domain_version,evaluator_type,evaluator_class,wave,artifact_id,actual_author,stated_author,survey_pos,rating,time_spent
+code,eed359b3bd2c,2026-09-18T14:48:22.355Z,protocol-v1,code-v1,human,expert,1,code_code-v1_human_1,human,ai,1,1,150558
+code,eed359b3bd2c,2026-09-18T14:48:22.355Z,protocol-v1,code-v1,human,expert,1,code_code-v1_human_15,human,human,2,6,133766
+code,eed359b3bd2c,2026-09-18T14:48:22.355Z,protocol-v1,code-v1,human,expert,1,code_code-v1_ai_0,ai,ai,3,8,74535
+code,eed359b3bd2c,2026-09-18T14:48:22.355Z,protocol-v1,code-v1,human,expert,1,code_code-v1_ai_4,ai,human,4,10,60055

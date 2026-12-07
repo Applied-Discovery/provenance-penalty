@@ -1,0 +1,5 @@
+domain,session_id,start_time,protocol_version,domain_version,evaluator_type,evaluator_class,wave,artifact_id,actual_author,stated_author,survey_pos,rating,time_spent,demo_agreement
+opinion,2d05bf38944b,2026-10-01T17:42:35.012Z,protocol-v1,opinion-v1,human,lay,1,opinion_opinion-v1_ai_0,ai,ai,1,8,18888,Strongly disagree
+opinion,2d05bf38944b,2026-10-01T17:42:35.012Z,protocol-v1,opinion-v1,human,lay,1,opinion_opinion-v1_human_9,human,ai,2,5,31458,Disagree
+opinion,2d05bf38944b,2026-10-01T17:42:35.012Z,protocol-v1,opinion-v1,human,lay,1,opinion_opinion-v1_ai_4,ai,human,3,5,34361,Agree
+opinion,2d05bf38944b,2026-10-01T17:42:35.012Z,protocol-v1,opinion-v1,human,lay,1,opinion_opinion-v1_human_6,human,human,4,1,7306,Disagree

@@ -1,0 +1,5 @@
+domain,session_id,start_time,protocol_version,domain_version,evaluator_type,evaluator_class,wave,artifact_id,actual_author,stated_author,survey_pos,rating,time_spent
+painting,8b97d2a967db,2026-09-24T09:29:38.032Z,protocol-v1,painting-v1,human,lay,1,painting_painting-v1_human_14,human,ai,1,4,10162
+painting,8b97d2a967db,2026-09-24T09:29:38.032Z,protocol-v1,painting-v1,human,lay,1,painting_painting-v1_ai_13,ai,human,2,9,7553
+painting,8b97d2a967db,2026-09-24T09:29:38.032Z,protocol-v1,painting-v1,human,lay,1,painting_painting-v1_human_19,human,human,3,6,12512
+painting,8b97d2a967db,2026-09-24T09:29:38.032Z,protocol-v1,painting-v1,human,lay,1,painting_painting-v1_ai_11,ai,ai,4,8,4684

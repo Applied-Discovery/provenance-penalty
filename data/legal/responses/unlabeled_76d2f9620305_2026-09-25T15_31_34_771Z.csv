@@ -1,0 +1,2 @@
+domain,session_id,start_time,protocol_version,domain_version,evaluator_type,evaluator_class,wave,artifact_id,actual_author,predicted_author,survey_pos,rating,rating_time_spent,belief_time_spent
+legal,76d2f9620305,2026-09-25T15:31:34.771Z,protocol-v1,legal-v1,human,lay,1,legal_legal-v1_ai_12,ai,ai,5,6,73842,23000

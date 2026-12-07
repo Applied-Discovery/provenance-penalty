@@ -1,0 +1,2 @@
+domain,session_id,start_time,protocol_version,domain_version,evaluator_type,evaluator_class,wave,artifact_id,actual_author,predicted_author,survey_pos,rating,rating_time_spent,belief_time_spent,demo_agreement
+opinion,7e13b6ca242f,2026-10-01T17:44:58.543Z,protocol-v1,opinion-v1,human,lay,1,opinion_opinion-v1_human_0,human,ai,5,9,67613,12995,Neither agree nor disagree

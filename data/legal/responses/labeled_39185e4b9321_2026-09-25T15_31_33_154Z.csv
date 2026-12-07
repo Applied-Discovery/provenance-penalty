@@ -1,0 +1,5 @@
+domain,session_id,start_time,protocol_version,domain_version,evaluator_type,evaluator_class,wave,artifact_id,actual_author,stated_author,survey_pos,rating,time_spent
+legal,39185e4b9321,2026-09-25T15:31:33.154Z,protocol-v1,legal-v1,human,lay,1,legal_legal-v1_ai_10,ai,human,1,10,66269
+legal,39185e4b9321,2026-09-25T15:31:33.154Z,protocol-v1,legal-v1,human,lay,1,legal_legal-v1_human_19,human,human,2,7,76058
+legal,39185e4b9321,2026-09-25T15:31:33.154Z,protocol-v1,legal-v1,human,lay,1,legal_legal-v1_ai_4,ai,ai,3,6,113957
+legal,39185e4b9321,2026-09-25T15:31:33.154Z,protocol-v1,legal-v1,human,lay,1,legal_legal-v1_human_1,human,ai,4,8,62915

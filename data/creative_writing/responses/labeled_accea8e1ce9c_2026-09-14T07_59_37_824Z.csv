@@ -1,0 +1,5 @@
+domain,session_id,start_time,protocol_version,domain_version,evaluator_type,evaluator_class,wave,artifact_id,actual_author,stated_author,survey_pos,rating,time_spent
+creative_writing,accea8e1ce9c,2026-09-14T07:59:37.824Z,protocol-v1,creative_writing-v1,human,lay,1,creative_writing_creative_writing-v1_ai_17,ai,ai,1,6,35078
+creative_writing,accea8e1ce9c,2026-09-14T07:59:37.824Z,protocol-v1,creative_writing-v1,human,lay,1,creative_writing_creative_writing-v1_human_17,human,ai,2,5,53937
+creative_writing,accea8e1ce9c,2026-09-14T07:59:37.824Z,protocol-v1,creative_writing-v1,human,lay,1,creative_writing_creative_writing-v1_ai_1,ai,human,3,8,13206
+creative_writing,accea8e1ce9c,2026-09-14T07:59:37.824Z,protocol-v1,creative_writing-v1,human,lay,1,creative_writing_creative_writing-v1_human_2,human,human,4,6,28467

@@ -1,0 +1,2 @@
+domain,session_id,start_time,protocol_version,domain_version,evaluator_type,evaluator_class,wave,artifact_id,actual_author,predicted_author,survey_pos,rating,rating_time_spent,belief_time_spent
+creative_writing,5fbb5afdc205,2026-09-13T13:34:23.138Z,protocol-v1,creative_writing-v1,human,lay,1,creative_writing_creative_writing-v1_ai_8,ai,ai,5,2,10023,4615
