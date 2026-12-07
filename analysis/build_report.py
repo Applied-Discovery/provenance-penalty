@@ -5,13 +5,20 @@ Usage: python3 analysis/build_report.py
 
 The page is self-contained (inline CSS and SVG, no network). Every number comes from a table in tables/; the prose
 around a number is conditional on it where its wording depends on the result.
+
+Styling follows the Applied Discovery brand (v1.1). analysis/brand/ holds the brand tokens (tokens.css), the mark (on
+paper and reversed, on ink) and the Latin subsets of Archivo and Source Serif 4 (SIL OFL 1.1, licences beside them);
+all are inlined, the fonts as data URIs, so the page needs no network.
 """
+import base64
 import csv
 import html
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 T = ROOT / "results" / "tables"
+BRAND = ROOT / "analysis" / "brand"
 SELS = ["no_floors", "floors"]
 SEL_NAME = {"no_floors": "All attentive sessions", "floors": "Timing floors applied"}
 SEL_SHORT = {"no_floors": "no floors", "floors": "floors"}
@@ -120,7 +127,23 @@ for r in spec["no_floors"]:
 LINEAR_SPECS = [s for s in SPECS if "ordinal" not in s]
 
 # --- charts (inline SVG) -------------------------------------------------------------------------------------------------
+# The headline selection is ink (paper in dark mode) with circles; the floors selection is carmine with diamonds, so the two
+# differ in colour and marker shape.
 C = {"no_floors": "var(--series-1)", "floors": "var(--series-2)"}
+
+
+def mark(s, x, y, r, ring=True, inner=""):
+    """Point marker for selection s: circle (no floors) or diamond (floors), optionally ringed in the page colour."""
+    st = f' stroke="var(--surface)" stroke-width="{2 if r >= 4 else 1}"' if ring else ""
+    if s == "floors":
+        r *= 1.25
+        return f'<polygon points="{x:.1f},{y - r:.1f} {x + r:.1f},{y:.1f} {x:.1f},{y + r:.1f} {x - r:.1f},{y:.1f}" fill="{C[s]}"{st}>{inner}</polygon>'
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{C[s]}"{st}>{inner}</circle>'
+
+
+def ci_line(s, x1, x2, y1, y2, w):
+    cap = "round"
+    return f'<line x1="{x1:.1f}" x2="{x2:.1f}" y1="{y1:.1f}" y2="{y2:.1f}" stroke="{C[s]}" stroke-width="{w}" stroke-linecap="{cap}"/>'
 
 
 def tip(text):
@@ -141,7 +164,8 @@ def axis(x0, x1, y, lo, hi, step, label):
 def legend(x, y):
     out = ""
     for i, s in enumerate(SELS):
-        out += f'<circle cx="{x + i * 250}" cy="{y}" r="5" fill="{C[s]}"/><text x="{x + 10 + i * 250}" y="{y + 4}" class="lab">{SEL_NAME[s]}</text>'
+        x0 = x + i * 250
+        out += ci_line(s, x0 - 8, x0 + 16, y, y, 2) + mark(s, x0 + 4, y, 4.5) + f'<text x="{x0 + 24}" y="{y + 4}" class="lab">{SEL_NAME[s]}</text>'
     return out
 
 
@@ -157,8 +181,7 @@ def fig_penalty():
         for j, s in enumerate(SELS):
             r = pen(s, d)
             y = yc + (j - 0.5) * 14
-            g.append(f'<g><line x1="{sx(r["ci_lo"]):.1f}" x2="{sx(r["ci_hi"]):.1f}" y1="{y}" y2="{y}" stroke="{C[s]}" stroke-width="2" stroke-linecap="round"/>'
-                     f'<circle cx="{sx(r["estimate"]):.1f}" cy="{y}" r="5" fill="{C[s]}" stroke="var(--surface)" stroke-width="2"/>'
+            g.append(f'<g>{ci_line(s, sx(r["ci_lo"]), sx(r["ci_hi"]), y, y, 2)}{mark(s, sx(r["estimate"]), y, 5)}'
                      f'<rect x="{sx(r["ci_lo"]) - 6:.1f}" y="{y - 7}" width="{sx(r["ci_hi"]) - sx(r["ci_lo"]) + 12:.1f}" height="14" fill="transparent">{tip(f"{NAMES[d]}, {SEL_NAME[s]}: {r['estimate']:.2f} (95% CI {r['ci_lo']:.2f} to {r['ci_hi']:.2f})")}</rect></g>')
             if j == 0:
                 g.append(f'<text x="{sx(r["ci_hi"]) + 8:.1f}" y="{y + 4}" class="val">{f2(r["estimate"])}</text>')
@@ -190,7 +213,7 @@ def fig_specs():
             for j, s in enumerate(SELS):
                 r = pen(s, d, sname)
                 y = top + rowh * k + rowh / 2 + (j - 0.5) * 7
-                g.append(f'<g><line x1="{sx(r["ci_lo"]):.1f}" x2="{sx(r["ci_hi"]):.1f}" y1="{y}" y2="{y}" stroke="{C[s]}" stroke-width="1.5"/><circle cx="{sx(r["estimate"]):.1f}" cy="{y}" r="3" fill="{C[s]}"/>'
+                g.append(f'<g>{ci_line(s, sx(r["ci_lo"]), sx(r["ci_hi"]), y, y, 1.5)}{mark(s, sx(r["estimate"]), y, 3, ring=False)}'
                          f'<rect x="{x0}" y="{y - 3.5}" width="{pw}" height="7" fill="transparent">{tip(f"{NAMES[d]}, {sname}, {SEL_SHORT[s]}: {r['estimate']:.2f} ({r['ci_lo']:.2f} to {r['ci_hi']:.2f})")}</rect></g>')
     g.append(f'<text x="{left + (5 * pw + 4 * gap) / 2}" y="{H - 6}" class="axl" text-anchor="middle">Penalty (points), each panel on its own scale; vertical line at zero</text>')
     return f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Penalty per domain under each model specification">{"".join(g)}</svg>'
@@ -210,8 +233,8 @@ def fig_penetration():
     g.append(f'<text transform="translate(16 {(top + bottom) / 2}) rotate(-90)" class="axl" text-anchor="middle">Penalty (points)</text>')
     for p in pts:
         x = sx(p["penetration"])
-        g.append(f'<g><line x1="{x:.1f}" x2="{x:.1f}" y1="{sy(p["ci_lo"]):.1f}" y2="{sy(p["ci_hi"]):.1f}" stroke="var(--series-1)" stroke-width="2" stroke-linecap="round"/>'
-                 f'<circle cx="{x:.1f}" cy="{sy(p["penalty"]):.1f}" r="6" fill="var(--series-1)" stroke="var(--surface)" stroke-width="2">{tip(f"{NAMES[p['domain']]}: penalty {p['penalty']:.2f} ({p['ci_lo']:.2f} to {p['ci_hi']:.2f}), penetration {p['penetration']:.3f}")}</circle>'
+        g.append(f'<g>{ci_line("no_floors", x, x, sy(p["ci_lo"]), sy(p["ci_hi"]), 2)}'
+                 f'{mark("no_floors", x, sy(p["penalty"]), 6, inner=tip(f"{NAMES[p['domain']]}: penalty {p['penalty']:.2f} ({p['ci_lo']:.2f} to {p['ci_hi']:.2f}), penetration {p['penetration']:.3f}"))}'
                  f'<text x="{x + 10:.1f}" y="{sy(p["penalty"]) + 4:.1f}" class="lab">{NAMES[p["domain"]]}</text></g>')
     return f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Penalty against AI penetration, four domains">{"".join(g)}</svg>'
 
@@ -287,7 +310,7 @@ sec.append("<ul class='key'>"
            f"<li><b>The link to AI penetration is not supported either way.</b> It rests on four domains (rho {f2(rho_all['no_floors'])}); dropping one domain at a time gives rho from {f2(min(loo_rhos['no_floors']))} to {f2(max(loo_rhos['no_floors']))}. It is reported as a description of four points, not as a test.</li>"
            "</ul>")
 sec.append(figure(fig_penalty(), "Figure 1. The provenance penalty by domain",
-                  f"Primary model, 95% intervals. Blue: every session passing the exclusions other than the timing floors ({n_sess['no_floors']:,} sessions, {n_rat['no_floors']:,} ratings). Orange: the same, also removing sessions under the timing floors ({n_sess['floors']:,} sessions, {n_rat['floors']:,} ratings). Value labels are the blue estimates."))
+                  f"Primary model, 95% intervals. Ink circles: every session passing the exclusions other than the timing floors ({n_sess['no_floors']:,} sessions, {n_rat['no_floors']:,} ratings). Carmine diamonds: the same, also removing sessions under the timing floors ({n_sess['floors']:,} sessions, {n_rat['floors']:,} ratings). Value labels are the circle estimates."))
 
 # 2 data
 h2("data", "2. Design and data")
@@ -472,27 +495,75 @@ m = {r["item"]: r["value"] for r in reg_model["no_floors"]}
 p(f"Primary model, no floors: <code>{html.escape(str(m['fixed effects']))}</code> with random effects <code>{html.escape(str(m['random effects (spec)']))}</code>, fitted by REML in lme4; penalties are contrasts of estimated marginal means. "
   "Code: <code>analysis/timing_floors.R</code> (the floors), <code>analysis/analysis.R</code> (every table under <code>results/tables/</code>) and <code>analysis/build_report.py</code> (this page).")
 
+def brand_asset(name):
+    return (BRAND / name).read_text()
+
+
+def font_face(family, file, weight, style="normal"):
+    uri = "data:font/woff2;base64," + base64.b64encode((BRAND / file).read_bytes()).decode()
+    return (f'@font-face{{font-family:"{family}";font-style:{style};font-weight:{weight};font-display:swap;src:url({uri}) format("woff2");'
+            "unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}")
+
+
+def brand_mark(name, cls):
+    """The mark, unchanged apart from dropping comments and title and hiding it from assistive tech (the lockup is labelled)."""
+    svg = re.sub(r"<!--.*?-->|<title>.*?</title>", "", brand_asset(name), flags=re.S)
+    return svg.replace('role="img" aria-label="Applied Discovery"', f'class="{cls}" aria-hidden="true" focusable="false"').strip()
+
+
+# Brand tokens inlined as written, minus the web-font @import: the fonts are embedded below instead.
+TOKENS = re.sub(r"@import\s+url\([^)]*\)\s*;", "", brand_asset("tokens.css"))
+assert "@import" not in TOKENS
+FONTS = "/* Archivo and Source Serif 4, Latin subsets, SIL Open Font License 1.1 (analysis/brand/OFL-*.txt) */\n" + "\n".join([
+    font_face("Archivo", "archivo.woff2", "400 500"),
+    font_face("Source Serif 4", "source-serif-4.woff2", 400),
+    font_face("Source Serif 4", "source-serif-4-italic.woff2", 400, "italic")])
+# Report roles mapped onto the brand tokens. Light: ink on paper. Dark: the brand's ink ground with paper text (the reversed
+# mark's pairing); secondary text and hairlines in dark are paper mixed into ink, so no colour outside the palette is added.
 CSS = """
-:root{--surface:#ffffff;--text:#191919;--text2:#5f5f5f;--line:#e3e3e3;--series-1:#257de0;--series-2:#f47230;--zero:#9a9a9a;--panel:#fafafa}
-@media (prefers-color-scheme: dark){:root{--surface:#191919;--text:#efefef;--text2:#a4a4a4;--line:#3a3a3a;--series-1:#338ced;--series-2:#e76624;--zero:#777;--panel:#202020}}
-*{box-sizing:border-box}body{margin:0;background:var(--surface);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1020px;margin:0 auto;padding:32px 20px 80px}h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:22px;margin:44px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
-h3{font-size:17px;margin:28px 0 6px}p{margin:10px 0;max-width:80ch}.meta{color:var(--text2);margin:0 0 18px}ul.key{padding-left:20px;max-width:84ch}ul.key li{margin:9px 0}ol li{margin:8px 0;max-width:80ch}
-.wrap{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;font-size:14px;width:100%}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-weight:600;color:var(--text2);font-size:13px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.sub{color:var(--text2);font-size:12.5px}
-figure{margin:22px 0}.ft{font-weight:600;margin-bottom:6px}.cap{color:var(--text2);font-size:13.5px;margin-top:4px}svg{width:100%;height:auto;display:block}
-svg text{fill:var(--text);font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}svg .tick,svg .axl{fill:var(--text2)}svg .axl{font-size:12px}svg .val{font-variant-numeric:tabular-nums;fill:var(--text2)}
-svg .strong{font-weight:600}svg .ax{stroke:var(--line)}svg .zero{stroke:var(--zero);stroke-dasharray:3 3}svg .panel{fill:var(--panel);stroke:var(--line)}
-code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--panel);padding:1px 4px;border-radius:3px}nav{font-size:14px;color:var(--text2);margin:10px 0 0}nav a{color:inherit;margin-right:14px}
+:root{color-scheme:light;--surface:var(--ad-paper);--text:var(--ad-ink);--text2:var(--ad-muted);--line:var(--ad-rule);--series-1:var(--ad-ink);--series-2:var(--ad-carmine);
+--zero:var(--ad-muted);--panel:color-mix(in srgb,var(--ad-rule) 30%,var(--ad-paper));--link:var(--ad-carmine);--link-hover:var(--ad-carmine-deep)}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;--surface:var(--ad-ink);--text:var(--ad-paper);--text2:color-mix(in srgb,var(--ad-paper) 68%,var(--ad-ink));
+--line:color-mix(in srgb,var(--ad-paper) 17%,var(--ad-ink));--series-1:var(--ad-paper);--series-2:color-mix(in srgb,var(--ad-carmine) 55%,var(--ad-paper));
+--zero:color-mix(in srgb,var(--ad-paper) 50%,var(--ad-ink));--panel:color-mix(in srgb,var(--ad-paper) 5%,var(--ad-ink));--link:var(--ad-paper);--link-hover:var(--ad-paper)}}
+body{background:var(--surface);color:var(--text);font:16px/1.55 var(--ad-font-sans);font-kerning:normal}
+main{max-width:1020px;margin:0 auto;padding:28px 20px 40px}
+p,ul.key,ol{font-family:var(--ad-font-serif);font-size:17px;line-height:1.65}p b,li b{font-family:var(--ad-font-sans);font-weight:var(--ad-weight-medium);font-size:.94em}
+h1,h2,h3{font-family:var(--ad-font-sans);font-weight:var(--ad-weight-medium);letter-spacing:-0.01em;text-wrap:balance}
+h1{font-size:34px;line-height:1.15;margin:0 0 8px}h2{font-size:23px;line-height:1.25;margin:48px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:30px 0 6px}p{margin:10px 0;max-width:72ch}.meta{font-family:var(--ad-font-sans);font-size:15px;color:var(--text2);margin:0 0 18px}
+ul.key{padding-left:20px;max-width:76ch}ul.key li{margin:10px 0}ul.key li::marker{color:var(--ad-carmine)}ol li{margin:8px 0;max-width:72ch}
+a{color:var(--link);text-decoration-color:var(--ad-carmine);text-underline-offset:2px}a:hover{color:var(--link-hover)}
+.wrap{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}thead th{border-bottom:1px solid var(--text)}
+th{font-weight:var(--ad-weight-medium);color:var(--text2);font-size:13px}b{font-weight:var(--ad-weight-medium)}td.n,th.n{text-align:right;white-space:nowrap}.sub{color:var(--text2);font-size:12.5px}
+figure{margin:26px 0}.ft{font-weight:var(--ad-weight-medium);margin-bottom:8px}.cap{font-family:var(--ad-font-sans);color:var(--text2);font-size:13.5px;line-height:1.5;margin-top:6px}
+figure svg{width:100%;height:auto;display:block}
+svg text{fill:var(--text);font:12px var(--ad-font-sans);font-variant-numeric:tabular-nums}svg .tick,svg .axl{fill:var(--text2)}svg .axl{font-size:12px}svg .val{fill:var(--text2)}
+svg .strong{font-weight:var(--ad-weight-medium)}svg .ax{stroke:var(--line)}svg .zero{stroke:var(--zero);stroke-width:1}svg .panel{fill:var(--panel);stroke:var(--line)}
+code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--panel);padding:1px 4px;border-radius:3px}
+nav{font-size:13px;font-weight:var(--ad-weight-medium);letter-spacing:0.06em;text-transform:uppercase;margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--line);
+display:flex;flex-wrap:wrap;gap:6px 20px}nav a{color:var(--text);text-decoration:none}nav a:hover{color:var(--link-hover);text-decoration:underline;text-decoration-color:var(--ad-carmine)}
+.brand{padding-bottom:28px;margin-bottom:28px}.lockup{display:inline-flex;align-items:center;gap:0.607em;font-size:20px;color:var(--text);text-decoration:none}
+.lockup svg{width:1.964em;height:auto;flex-shrink:0;display:block}.lockup .wm{display:flex;flex-direction:column;gap:0.238em;font-weight:var(--ad-weight-medium);line-height:1;letter-spacing:-0.01em}
+.lockup .rule{height:max(1px,0.036em);background:currentColor}.mark-ink{display:none!important}
+@media (prefers-color-scheme: dark){.mark-paper{display:none!important}.mark-ink{display:block!important}}
+footer{max-width:1020px;margin:0 auto;padding:22px 20px 56px;border-top:1px solid var(--line);font-size:15px}
+footer .wordmark{font-weight:var(--ad-weight-medium);letter-spacing:-0.01em;color:var(--text);text-decoration:none}footer .wordmark span{color:var(--ad-carmine)}
 """
 NAV = [("summary", "Headlines"), ("data", "Data"), ("tests", "Tests"), ("robust", "Robustness"), ("checks", "Model checks"), ("explore", "Exploratory"), ("further", "Further analysis"), ("methods", "Model and code")]
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Provenance Penalty: results</title><style>{CSS}</style></head><body><main>
+<title>The Provenance Penalty: results</title><style>{TOKENS}
+{FONTS}
+{CSS}</style></head><body><main>
+<header class="brand"><a class="lockup" href="https://applied-discovery.com" aria-label="Applied Discovery">{brand_mark("mark.svg", "mark-paper")}{brand_mark("mark-reversed.svg", "mark-ink")}<span class="wm" aria-hidden="true"><span>Applied</span><span class="rule"></span><span>Discovery</span></span></a></header>
 <h1>The Provenance Penalty: results</h1>
 <p class="meta">Five domains, {n_sess['no_floors']:,} sessions, {n_rat['no_floors']:,} ratings. Ratings on a 1 to 10 quality scale.</p>
 <nav>{"".join(f'<a href="#{i}">{t}</a>' for i, t in NAV)}</nav>
 {"".join(sec)}
-</main></body></html>"""
+</main>
+<footer><a class="wordmark" href="https://applied-discovery.com">Applied Discovery<span>.</span></a></footer>
+</body></html>"""
 (ROOT / "results" / "report.html").write_text(page)
 print("wrote", ROOT / "results" / "report.html", f"({len(page) / 1024:.0f} KB)")
