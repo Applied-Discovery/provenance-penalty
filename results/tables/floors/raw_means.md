@@ -1,0 +1,17 @@
+| domain | label | mean | sd | n |
+| --- | --- | --- | --- | --- |
+| code | none | 7.72 | 2.15 | 133 |
+| creative_writing | none | 6.37 | 1.84 | 176 |
+| legal | none | 7.25 | 1.85 | 211 |
+| opinion | none | 6.55 | 2.05 | 496 |
+| painting | none | 6.61 | 1.94 | 128 |
+| code | human | 7.66 | 2.23 | 266 |
+| creative_writing | human | 6.23 | 2.02 | 352 |
+| legal | human | 7.32 |  1.7 | 422 |
+| opinion | human | 6.72 | 2.08 | 992 |
+| painting | human | 7.36 | 1.95 | 256 |
+| code | ai | 7.57 | 2.29 | 266 |
+| creative_writing | ai |  5.8 | 2.03 | 352 |
+| legal | ai | 7.01 | 1.98 | 422 |
+| opinion | ai | 6.45 | 2.18 | 992 |
+| painting | ai | 6.21 | 2.15 | 256 |

@@ -1,0 +1,6 @@
+"test","estimate","SE","ci_lo","ci_hi","p","note"
+"creative writing penalty > 0 (one-sided)",0.460067405743485,0.127800775700628,0.209582488173972,0.710552323312997,0.000159182277036634,"published 0.53 [0.45, 0.60]; interval covers it: TRUE"
+"penalties equal across domains",31.112,NA,NA,NA,2.9035328138538e-06,"joint Wald chi-square on 4 df"
+"code minus mean of other domains",-0.416179933039572,0.149422555962413,-0.709042761203822,-0.123317104875322,0.00534856291705172,""
+"painting and creative writing minus mean of other domains",0.60645663748647,0.121450108523039,0.368418798862832,0.844494476110107,5.9306115740092e-07,""
+"Spearman rho, penalty vs AI penetration (descriptive)",-0.2,NA,NA,NA,NA,"4 domains with a score"

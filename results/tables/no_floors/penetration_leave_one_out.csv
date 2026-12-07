@@ -1,0 +1,6 @@
+"domains","n","spearman_rho","pearson_r"
+"all with a score",4,-0.2,-0.249303053778923
+"without code",3,1,0.986336247281793
+"without creative_writing",3,-0.5,-0.276735888779277
+"without legal",3,-0.5,-0.604857029425327
+"without painting",3,-0.5,-0.61649521763891

@@ -1,0 +1,17 @@
+| domain | spec | method | estimate | SE | df | ci_lo | ci_hi | p |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| code | artifact_penalty_slope | asymptotic | 0.152 | 0.142 |  Inf | -0.126 | 0.431 | 0.284 |
+| code | artifact_penalty_slope | satterthwaite | 0.152 | 0.142 | 27.7 | -0.139 | 0.444 | 0.293 |
+| code | artifact_penalty_slope | kenward-roger | 0.152 | 0.143 | 28.6 | -0.139 | 0.444 | 0.294 |
+| creative_writing | intercepts_only | asymptotic | 0.493 | 0.129 |  Inf | 0.241 | 0.746 | 0.000128 |
+| creative_writing | intercepts_only | satterthwaite | 0.493 | 0.129 |  696 | 0.24 | 0.746 | 0.000139 |
+| creative_writing | intercepts_only | kenward-roger | 0.493 | 0.129 |  695 | 0.24 | 0.746 | 0.000142 |
+| legal | artifact_penalty_slope | asymptotic | 0.265 | 0.132 |  Inf | 0.0059 | 0.525 | 0.045 |
+| legal | artifact_penalty_slope | satterthwaite | 0.265 | 0.132 | 31.3 | -0.00455 | 0.535 | 0.0537 |
+| legal | artifact_penalty_slope | kenward-roger | 0.265 | 0.133 | 33.2 | -0.00425 | 0.535 | 0.0535 |
+| opinion | artifact_penalty_slope | asymptotic | 0.238 | 0.0839 |  Inf | 0.0738 | 0.403 | 0.00452 |
+| opinion | artifact_penalty_slope | satterthwaite | 0.238 | 0.0839 | 34.6 | 0.0678 | 0.409 | 0.00752 |
+| opinion | artifact_penalty_slope | kenward-roger | 0.238 | 0.084 | 31.7 | 0.0671 | 0.409 | 0.00788 |
+| painting | full | asymptotic | 1.13 | 0.185 |  Inf | 0.77 |  1.5 | 9.19e-10 |
+| painting | full | satterthwaite | 1.13 | 0.185 |   37 | 0.758 | 1.51 | 4.3e-07 |
+| painting | full | kenward-roger | 1.13 | 0.187 | 34.3 | 0.753 | 1.51 | 6.88e-07 |

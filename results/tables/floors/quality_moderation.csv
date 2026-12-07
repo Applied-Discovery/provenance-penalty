@@ -1,0 +1,5 @@
+"quality","n_ratings","n_artifacts","estimate","SE","ci_lo","ci_hi","p","note"
+"leave-one-out mean of all other ratings",4576,200,0.0170136913545666,0.0127368825840131,-0.00795059851009898,0.0419779812192322,0.181620721230471,""
+"unlabeled mean",4475,193,0.0386030224695319,0.0481372719863767,-0.0557460306237665,0.13295207556283,0.422589846703506,"5.9 unlabeled ratings per artifact on average"
+"label-balanced mean, leave-one-out",4574,200,-0.0790047326441413,0.0246669660165532,-0.127351986036586,-0.030657479251697,0.00136072145131306,""
+"label-balanced mean from the other half of raters (20 random splits, mean)",4468.35,199.7,-0.0445121587095016,0.0554485955931142,-0.153191406072005,0.0641670886530022,0.422110920846386,"estimate ranges -0.12 to -0.00 over splits; half-sample qualities correlate 0.63 across artifacts"

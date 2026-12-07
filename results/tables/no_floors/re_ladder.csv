@@ -1,0 +1,6 @@
+"model","random_effects","singular","convergence_messages","accepted","reml_deviance","sd_artifact_penalty_slope","sd_evaluator_penalty_slope","sd_residual","mean_penalty_SE"
+"full","(1 + label | artifact) + (1 + label | evaluator)",TRUE,1,FALSE,29706.5246562385,NA,NA,1.72878060506214,0.125486451367183
+"no_eval_slope","(1 + label | artifact) + (1 | evaluator)",TRUE,1,FALSE,29721.313394003,NA,NA,1.73797485950526,0.124682431186316
+"artifact_penalty_slope","(1 | artifact) + (0 + pen_c | artifact) + (1 | evaluator)",FALSE,0,TRUE,29722.4631587701,0.233901641283948,NA,1.73904944757228,0.123794594078824
+"intercepts_only","(1 | artifact) + (1 | evaluator)",FALSE,0,TRUE,29724.0550516743,NA,NA,1.74185225606595,0.117667110795924
+"artifact_and_evaluator_penalty_slopes","(1 | artifact) + (0 + pen_c | artifact) + (1 | evaluator) + (0 + pen_c | evaluator)",FALSE,0,TRUE,29721.8985354813,0.232179565747456,0.319543660254529,1.73169727777392,0.12505591462363

@@ -1,0 +1,17 @@
+| domain | contrast | estimate | SE | lower.CL | upper.CL | p.value |
+| --- | --- | --- | --- | --- | --- | --- |
+| code | penalty | 0.109 | 0.136 | -0.157 | 0.375 | 0.423 |
+| code | ai_discount | 0.138 | 0.169 | -0.194 | 0.47 | 0.415 |
+| code | human_premium | -0.0291 | 0.169 | -0.36 | 0.302 | 0.863 |
+| creative_writing | penalty | 0.46 | 0.128 | 0.21 | 0.711 | 0.000318 |
+| creative_writing | ai_discount | 0.648 | 0.159 | 0.336 | 0.961 | 4.79e-05 |
+| creative_writing | human_premium | -0.188 | 0.159 | -0.5 | 0.123 | 0.237 |
+| legal | penalty | 0.205 | 0.116 | -0.0236 | 0.433 | 0.0788 |
+| legal | ai_discount | 0.132 | 0.147 | -0.156 | 0.42 | 0.37 |
+| legal | human_premium | 0.0729 | 0.145 | -0.212 | 0.358 | 0.616 |
+| opinion | penalty | 0.284 | 0.0785 | 0.13 | 0.438 | 0.000291 |
+| opinion | ai_discount | 0.0778 | 0.101 | -0.121 | 0.276 | 0.442 |
+| opinion | human_premium | 0.206 | 0.101 | 0.0084 | 0.404 | 0.041 |
+| painting | penalty | 1.15 | 0.16 | 0.837 | 1.47 | 6.84e-13 |
+| painting | ai_discount | 0.445 | 0.198 | 0.0576 | 0.832 | 0.0243 |
+| painting | human_premium | 0.707 | 0.197 | 0.321 | 1.09 | 0.000325 |
